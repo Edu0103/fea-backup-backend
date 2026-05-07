@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>F&A - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../assets/css/styles.css" />
+</head>
+<body id="index" class="d-grid">
+    <div class="manchas">
+        <div class="mancha-fundo mancha-1"></div>
+        <div class="mancha-fundo mancha-2"></div>
+        <div class="mancha-fundo mancha-3"></div>
+    </div>
+    <header class="py-3">
+        <nav class="navbar navbar-expand-lg sticky-top">
+            <div class="container-fluid d-flex">
+                <a class="navbar-brand" href="/home">
+                    <div id="logo">
+                        <span class="rosa" aria-hidden="true">F&amp;A</span>
+                        <span class="ciano" aria-hidden="true">F&amp;A</span>
+                        <span class="base">F&amp;A</span>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                    <div class="navbar-nav ms-auto me-auto">
+                        <a href="/home" class="nav-link active"><i class="bi bi-house"></i>Home</a>
+                        <a href="#" class="nav-link"><i class="bi bi-calendar-event"></i>Eventos</a>
+                        <a href="#" class="nav-link"><i class="bi bi-star"></i>Favoritos</a>
+                        <a href="#" class="nav-link"><i class="bi bi-card-checklist"></i>Quests</a>
+                        <a href="#" class="nav-link"><i class="bi bi-cart"></i>Loja</a>
+                    </div>
+                    <div id="coins-perfil" class="d-flex align-items-center">
+                        <div id="nerdCoins" class="p-2 me-3">
+                            <i class="bi bi-coin text-warning"></i>
+                            <span class="mx-2"><USUARIO-NERDCOINS></span>
+                        </div>
+                        <div id="perfil" class="rounded-circle overflow-hidden" style="width: 40px; height: 40px;">
+                            <img src="<USUARIO-FOTO>" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container my-4">
+        <section id="informacoes" class="d-flex mb-5">
+            <div id="resumo" class="d-flex flex-column justify-content-evenly">
+                <div class="sobTitulo"><p>---Plataforma de eventos geek</p></div>
+                <h1>Encontre e participe dos <span class="cor1">melhores eventos</span> com a <span class="cor2">F&A</span></h1>
+                <p>Participe de eventos, complete quests para ganhar moedas e troque por recompensas exclusivas.</p>
+                <div id="buttons-info">
+                    <a href="#destaques" class="btn btn-danger btn-lg me-2 fs-6">Ver Eventos</a>
+                    <button type="button" class="btn btn-outline-info btn-lg fs-6" onclick="window.open('https://youtu.be/dQw4w9WgXcQ', '_blank')"><i class="bi bi-play-fill"></i>Como funciona</button>
+                </div>
+            </div>
+            <div id="logo-destaque" class="d-flex justify-content-center align-items-center">
+                <img src="../../assets/images/logo.png" alt="logo F&A" style="max-width: 300px;">
+            </div>
+        </section>
+
+        <section id="suaConta">
+            <div class="sobTitulo"><p>---Sua Conta</p></div>
+            <h1>Seu progresso:</h1>
+            
+            <div id="infoConta">
+                <div id="progresso" class="card p-4 bg-dark text-white border-secondary">
+                    <div id="perfil-card" class="d-flex mb-4 align-items-center">
+                        <img src="<USUARIO-FOTO>" class="rounded-circle me-3" style="width: 70px; border: 2px solid var(--cyan-color);">
+                        <div>
+                            <h3 class="titulo m-0"><USUARIO-NOME></h3>
+                            <p class="cor1 m-0">@<USUARIO-LOGIN> - Membro Ativo</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4 text-center">
+                        <p class="titulo cor2 mb-1">XP: 1000/2300</p>
+                        <div class="progress" style="height: 10px; background: #333;">
+                            <div class="progress-bar bg-info" style="width: 45%"></div>
+                        </div>
+                    </div>
+
+                    <div id="categorias" class="d-flex justify-content-around">
+                        <div class="text-center card bg-danger-subtle text-dark p-2" style="min-width: 80px;">
+                            <p class="m-0 small">Moedas</p>
+                            <h5 class="m-0"><USUARIO-NERDCOINS></h5>
+                        </div>
+                        <div class="text-center card bg-danger-subtle text-dark p-2" style="min-width: 80px;">
+                            <p class="m-0 small">Quests</p>
+                            <h5 class="m-0">5</h5>
+                        </div>
+                    </div>
+                    <a class="btn btn-outline-info mt-4" href="/perfil"><i class="bi bi-person-fill me-2"></i>Ver perfil completo</a>
+                </div>
+                
+                <div id="calendario" class="mt-4">
+                    <div class="sobTitulo"><p>---Calendário</p></div>
+                    <div id="calendarioEventos" class="d-flex bg-dark p-3 rounded border border-secondary" style="min-height: 100px;">
+                        <p class="text-muted">Nenhum evento agendado para hoje.</p>
+                    </div>
+                </div>
+                
+                <div id="quests" class="p-3 mt-4">
+                    <div class="sobTitulo mb-4"><p>---Quests Disponíveis</p></div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="missao card p-3 bg-dark border-secondary">
+                                <p class="raridadeQuest text-muted small"><i>-Quest comum-</i></p>
+                                <h4 class="cor2">Participe de 1 evento</h4>
+                                <p class="small">Vá a 1 evento de qualquer categoria.</p>
+                                <p class="recompensa small"><span class="text-warning">Recompensa</span>: <span class="cor2">200 XP</span></p>
+                                <button class="btn btn-sm btn-outline-success">Aceitar</button>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="missao card p-3 bg-dark border-secondary">
+                                <p class="raridadeQuest text-muted small"><i>-Quest Épica-</i></p>
+                                <h4 class="cor2">Mestre dos Eventos</h4>
+                                <p class="small">Crie o seu primeiro evento na plataforma.</p>
+                                <p class="recompensa small"><span class="text-warning">Recompensa</span>: <span class="cor1">50 NerdCoins</span></p>
+                                <button class="btn btn-sm btn-outline-success">Aceitar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="destaques" class="mt-5">
+            <div class="sobTitulo"><p>---Em destaque</p></div>
+            <div class="container">
+                <div id="emAlta" class="row">
+                    <LISTAR-EVENTOS-HOME>
+                </div>
+            </div>
+        </section>
+
+        <section id="loja" class="mt-5">
+            <div class="sobTitulo"><p>---Loja F&A</p></div>
+            <div id="itens-loja" class="d-flex flex-wrap gap-3">
+                <div class="item card p-3 bg-dark border-secondary text-center" style="width: 180px;">
+                    <i class="bi bi-palette fs-1 cor2"></i>
+                    <h5 class="mt-2">Moldura Sakura</h5>
+                    <p class="small text-muted">(Avatar Social)</p>
+                    <span class="cor2 fw-bold">100 NC</span>
+                </div>
+                <div class="item card p-3 bg-dark border-secondary text-center" style="width: 180px;">
+                    <i class="bi bi-ticket-perforated fs-1 cor1"></i>
+                    <h5 class="mt-2">Vip Pass</h5>
+                    <p class="small text-muted">(Eventos Oficiais)</p>
+                    <span class="cor2 fw-bold">500 NC</span>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="d-flex justify-content-between p-4 align-items-center container-fluid mt-5 border-top border-secondary">
+        <p class="m-0 text-muted">Todos os direitos reservados© - F&A Platform 2026</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

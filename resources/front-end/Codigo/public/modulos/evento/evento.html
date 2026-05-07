@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F&A - Evento</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+<body id="evento">
+    <div class="manchas">
+        <div class="mancha-fundo mancha-1"></div>
+        <div class="mancha-fundo mancha-2"></div>
+        <div class="mancha-fundo mancha-3"></div>
+    </div>
+    <header class="py-3">
+        <nav class="navbar navbar-expand-lg sticky-top">
+            <div class="container-fluid d-flex">
+                <a class="navbar-brand" href="/home">
+                    <div id="logo">
+                        <span class="rosa" aria-hidden="true">F&amp;A</span>
+                        <span class="ciano" aria-hidden="true">F&amp;A</span>
+                        <span class="base">F&amp;A</span>
+                    </div>
+                </a>
+                <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                    <div class="navbar-nav ms-auto me-auto">
+                        <a href="/home" class="nav-link active"><i class="bi bi-house"></i>Home</a>
+                        <a href="#" class="nav-link"><i class="bi bi-calendar-event"></i>Eventos</a>
+                        <a href="/perfil" class="nav-link"><i class="bi bi-person"></i>Perfil</a>
+                    </div>
+                    <div id="coins-perfil" class="d-flex align-items-center">
+                        <div id="nerdCoins" class="p-2 me-3">
+                            <i class="bi bi-coin text-warning"></i>
+                            <span class="mx-2"><USUARIO-NERDCOINS></span>
+                        </div>
+                        <div id="perfil" class="rounded-circle overflow-hidden" style="width: 40px; height: 40px;">
+                            <img src="<USUARIO-FOTO>" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="evento-container card bg-dark text-white p-4 border-secondary">
+                <section id="evento-info">
+                    <div class="text-center mb-4" style="background: #111; border-radius: 15px; padding: 20px;">
+                        <img src="../../assets/images/logo.png" alt="Evento-img" id="evento-img" style="max-height: 200px; object-fit: contain;">
+                    </div>
+                    
+                    <section id="informacoes">
+                        <h1 id="titulo" class="text-center mb-4 cor2 fw-bold"><EVENTO-NOME></h1>
+                        
+                        <div class="info-item mb-2"><i class="bi bi-calendar-event me-2"></i><span class="cor1">Data:</span> <span id="evento-data"><EVENTO-DATA></span></div>
+                        <div class="info-item mb-2"><i class="bi bi-clock me-2"></i><span class="cor1">Horário:</span> <span id="evento-horario"><EVENTO-HORARIO></span></div>
+                        <div class="info-item mb-2"><i class="bi bi-geo-alt me-2"></i><span class="cor1">Local:</span> <span id="evento-local"><EVENTO-LOCAL></span></div>
+                        <div class="info-item mb-4"><i class="bi bi-cash-coin me-2"></i><span class="cor1">Preço:</span> <span class="preco" id="evento-preco"><EVENTO-PRECO></span></div>
+                    </section>
+                    
+                    <div class="acoes d-flex flex-wrap justify-content-between align-items-center mb-4 p-3 bg-black rounded shadow-sm">
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-danger rounded-circle"><i class="bi bi-heart"></i></button>
+                            <button class="btn btn-outline-success rounded-pill"><i class="bi bi-share"></i> Compartilhar</button>
+                        </div>
+
+                        <div id="acoes-admin">
+                            <ACOES-CRIADOR>
+                        </div>
+
+                        <button id="inscrever" class="btn btn-info btn-lg rounded-pill fw-bold">Inscrever-se</button>
+                    </div>
+                </section>
+                
+                <section id="evento-descricao" class="mt-4">
+                    <h3 class="fs-2 fw-bold cor2 mb-3">Sobre o evento:</h3>
+                    <div id="descricao" class="lh-lg" style="text-align: justify; white-space: pre-wrap;"><EVENTO-DESCRICAO></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center p-4 mt-5 border-top border-secondary">
+        <p class="m-0">Todos os direitos reservados© - F&A Platform 2026</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

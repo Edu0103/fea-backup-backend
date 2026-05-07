@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F&A - Perfil</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+<body id="perfil-page">
+  <div class="manchas">
+      <div class="mancha-fundo mancha-1"></div>
+      <div class="mancha-fundo mancha-2"></div>
+      <div class="mancha-fundo mancha-3"></div>
+  </div>
+  <header class="py-3">
+      <nav class="navbar navbar-expand-lg sticky-top">
+          <div class="container-fluid d-flex">
+              <a class="navbar-brand" href="#">
+                  <div id="logo" class="">
+                      <span class="rosa" aria-hidden="true">F&amp;A</span>
+                      <span class="ciano" aria-hidden="true">F&amp;A</span>
+                      <span class="base">F&amp;A</span>
+                  </div>
+              </a>
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+              <div class="navbar-nav ms-auto me-auto">
+                  <a href="#" class="nav-link active"><i class="bi bi-house"></i>Home</a>
+                  <a href="#" class="nav-link"><i class="bi bi-calendar-event"></i>Eventos</a>
+                  <a href="#" class="nav-link"><i class="bi bi-star"></i>Favoritos</a>
+                  <a href="#" class="nav-link"><i class="bi bi-card-checklist"></i>Quests</a>
+                  <a href="#" class="nav-link"><i class="bi bi-cart"></i>Loja</a>
+              </div>
+              <div id="coins-perfil" class="d-flex align-items-center">
+                  <div id="nerdCoins" class="p-2 me-3">
+                      <i class="bi bi-coin text-warning"></i>
+                      <span class="mx-2"><USUARIO-NERDCOINS></span>
+                  </div>
+                  <div id="perfil" class="rounded-circle overflow-hidden" style="width: 40px; height: 40px;">
+                      <img src="<USUARIO-FOTO>" alt="PfP" style="width: 100%; height: 100%; object-fit: cover;">
+                  </div>
+              </div>
+              </div>
+          </div>
+      </nav>
+  </header>
+
+  <main id="perfil-container" class="container my-4">
+    <section class="perfil">
+      <img id="perfil-foto" src="<USUARIO-FOTO>" alt="Foto do perfil" class="profile-image">
+      <div class="dados text-center">
+        <h2 id="perfil-nome" class="text-center"><USUARIO-NOME></h2> 
+        <p class="text-center"><strong>Email:</strong> <span id="perfil-email"><USUARIO-EMAIL></span></p>
+        <p class="text-center"><strong>Idade:</strong> <span id="perfil-idade"><USUARIO-IDADE></span> anos</p>
+        <p class="text-center"><strong>Endereço:</strong> <span id="perfil-endereco"><USUARIO-ENDERECO></span></p>
+        <p id="perfil-bio" class="text-center">Membro da comunidade F&A desde 2026.</p>
+      </div>
+
+      <div class="text-center mt-3" id="perfil-acoes">
+    <button class="btn btn-outline-info me-2" data-bs-toggle="modal" data-bs-target="#modalEditarPerfil">
+        <i class="bi bi-pencil me-1"></i>Editar Informações
+    </button>
+    <a href="/perfil/delete/<USUARIO-ID>" class="btn btn-outline-danger" onclick="return confirm('Tem certeza que deseja apagar sua conta? Essa ação não pode ser desfeita!')">
+        <i class="bi bi-trash me-1"></i>Excluir Perfil
+    </a>
+</div>
+    </section>
+
+    <section class="eventos-container">
+      <div class="eventos">
+        <h2 class="text-center">Eventos Criados</h2>
+        <div id="eventos-criados">
+          <p class="text-center text-muted">Você ainda não criou nenhum evento.</p>
+        </div>
+          <div class="text-center mt-3" id="criar-evento-container">
+            <a href="/modulos/criaEvento/evento.html" class="btn btn-sm btn-info">Criar Novo Evento</a>
+        </div>
+      </div>
+
+      <div class="favoritos">
+        <h2 class="text-center">Eventos Favoritos</h2>
+        <div id="eventos-favoritos">
+          <p class="text-center text-muted">Sua lista de favoritos está vazia.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal fade" id="modalEditarPerfil" tabindex="-1" aria-labelledby="modalEditarPerfilLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark text-light border-secondary">
+        <div class="modal-header border-secondary">
+          <h5 class="modal-title" id="modalEditarPerfilLabel"><i class="bi bi-person-gear me-2"></i>Editar Perfil</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="form-editar-perfil" action="/perfil/update" method="POST">
+            <input type="hidden" name="id" value="<USUARIO-ID>">
+            
+            <div class="mb-3">
+              <label for="edit-nome" class="form-label">Nome</label>
+              <input type="text" class="form-control bg-secondary text-white border-0" name="nome" value="<USUARIO-NOME>" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="edit-email" class="form-label">Email</label>
+              <input type="email" class="form-control bg-secondary text-white border-0" name="email" value="<USUARIO-EMAIL>" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="edit-endereco" class="form-label">Endereço</label>
+              <input type="text" class="form-control bg-secondary text-white border-0" name="endereco" value="<USUARIO-ENDERECO>">
+            </div>
+
+            <div class="d-grid gap-2 mt-4">
+              <button type="submit" class="btn btn-info">Salvar Alterações</button>
+              <button type="button" class="btn btn-outline-secondary" data-bs-modal="modal">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="d-flex justify-content-between p-2 align-items-center container-fluid">
+    <p class="m-0">Todos os direitos reservados© - F&A, Festival and art - 2026</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
